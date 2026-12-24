@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080b">
+<title>PHANTOM // Cyber Visual Demo</title>
+<style>
+:root{--bg:#05080b;--panel:#0a1117;--line:#17303a;--cyan:#35e6d0;--green:#8bff9b;--red:#ff3d55;--muted:#78909a}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#10212b 0,#05080b 55%);color:#d8f5f0;font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+main{max-width:1050px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px}
+.brand{letter-spacing:.18em;font-weight:800;color:var(--cyan);font-size:18px}.tag{color:var(--muted);font-size:11px}
+.pill{border:1px solid #24515a;border-radius:99px;padding:5px 10px;color:var(--cyan);font-size:10px;letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:18px}
+.panel{background:linear-gradient(145deg,#0b151c,#070d12);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 12px 40px #0005}
+h1{font-size:clamp(25px,5vw,44px);line-height:1.05;margin:8px 0;color:#eafffb;letter-spacing:-.04em}
+h2{font-size:12px;letter-spacing:.15em;color:var(--cyan);margin:0 0 14px}
+.sub{color:var(--muted);font-size:12px}
+button{background:var(--cyan);color:#031012;border:0;padding:13px 18px;border-radius:5px;font:800 12px ui-monospace,monospace;letter-spacing:.12em;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button.secondary{background:#14232b;color:#b9d4d5;border:1px solid #29434d}
+.bar{height:7px;background:#14232b;border-radius:10px;overflow:hidden;margin:8px 0 15px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#071016;border:1px solid #142b34;border-radius:7px;padding:11px}.metric b{display:block;font-size:20px;color:var(--green)}.metric small{color:var(--muted);font-size:10px}
+#log{height:245px;overflow:auto;color:#9db9b9;font-size:11px;white-space:pre-wrap;background:#030709;border:1px solid #14252b;padding:12px;border-radius:6px}
+.status{display:flex;justify-content:space-between;gap:10px;margin:10px 0;color:var(--muted);font-size:11px}
+.overlay{display:none;position:fixed;inset:0;background:radial-gradient(ellipse at center,#300b12 0,#090306 72%);z-index:5;align-items:center;justify-content:center;padding:20px;text-align:center}
+.overlay.show{display:flex;animation:fade .35s ease}.alert{max-width:720px;border:1px solid #a5283b;background:#13070b;padding:clamp(24px,6vw,55px);box-shadow:0 0 70px #f002;width:100%}
+.alert .eyebrow{color:#ff8b99;letter-spacing:.25em;font-size:11px}.alert h1{color:#ff4058;font-size:clamp(34px,8vw,72px);margin:15px 0}.alert p{color:#ffabb5;letter-spacing:.12em}
+.alert .small{font-size:10px;color:#c27b85;letter-spacing:.08em;margin-top:25px}
+@keyframes fade{from{opacity:0}to{opacity:1}} @keyframes flicker{0%,100%{opacity:1}50%{opacity:.72}}
+.glitch{animation:flicker .13s infinite}
+footer{color:#62777e;font-size:10px;text-align:center;padding:18px 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">PHANTOM<span style="color:#d8f5f0"> //</span></div><div class="tag">SYSTEM VISUALIZATION CONSOLE</div></div><span class="pill">LOCAL VISUAL DEMO · NO DEVICE ACCESS</span></header>
+<section class="grid">
+<div class="panel">
+<h2>01 / SESSION CONTROL</h2>
+<div class="sub">CINEMATIC DIAGNOSTIC SEQUENCE</div>
+<h1>Device integrity<br>visualization.</h1>
+<p class="sub">A 30-second fictional interface sequence. It displays generated activity only; it does not inspect files, settings, accounts, or hardware.</p>
+<div class="actions"><button id="start">▶ START SEQUENCE</button><button class="secondary" id="reset">RESET</button></div>
+<div class="status"><span id="phase">STATUS: STANDBY</span><span id="timer">00:30</span></div>
+<div class="bar"><div class="fill" id="progress"></div></div>
+<div class="metrics">
+<div class="metric"><small>CPU LOAD · VISUAL</small><b id="cpu">08%</b></div>
+<div class="metric"><small>MEMORY · VISUAL</small><b id="ram">34%</b></div>
+<div class="metric"><small>NETWORK · VISUAL</small><b id="net">IDLE</b></div>
+</div>
+</div>
+<div class="panel">
+<h2>02 / EVENT STREAM</h2>
+<div id="log">[SYS] PHANTOM console initialized.\n[INFO] Waiting for user to start visual sequence...\n[SAFE] No device permissions requested.</div>
+</div>
+</section>
+<footer>PHANTOM VISUAL EFFECT · All telemetry and alerts shown here are simulated.</footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+<div class="alert" id="alert">
+<div class="eyebrow">SECURITY EVENT // VISUAL SIMULATION</div>
+<h1 class="glitch">DEVICE<br>COMPROMISED</h1>
+<p>UNAUTHORIZED ACCESS DETECTED</p>
+<div class="small">SIMULATED ALERT — NO ACCESS TO THIS DEVICE HAS OCCURRED</div>
+<div class="actions" style="justify-content:center"><button id="close">RETURN TO CONSOLE</button></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const logs=[
+"[SCAN] Initializing fictional system inventory...",
+"[SYS] Rendering processor status panel...",
+"[MEM] Generating memory telemetry...",
+"[NET] Simulating network handshake...",
+"[WARN] Unusual activity pattern generated for visual effect.",
+"[TRACE] Rendering fictional route map...",
+"[AUTH] Displaying sample authentication events...",
+"[ALERT] Simulated anomaly threshold exceeded.",
+"[CORE] Finalizing visual event sequence..."
+];
+let running=false, startAt=0, raf=null, lastLog=-1;
+function addLog(s){const el=$("log");el.textContent+="\n"+s;el.scrollTop=el.scrollHeight}
+function reset(){running=false;if(raf)cancelAnimationFrame(raf);$("overlay").classList.remove("show");$("start").disabled=false;$("phase").textContent="STATUS: STANDBY";$("timer").textContent="00:30";$("progress").style.width="0%";$("cpu").textContent="08%";$("ram").textContent="34%";$("net").textContent="IDLE";$("log").textContent="[SYS] PHANTOM console initialized.\n[INFO] Waiting for user to start visual sequence...\n[SAFE] No device permissions requested."}
+function tick(now){if(!running)return;const elapsed=(now-startAt)/1000;const pct=Math.min(100,elapsed/30*100);$("progress").style.width=pct+"%";$("timer").textContent="00:"+String(Math.max(0,30-Math.floor(elapsed))).padStart(2,"0");
+$("cpu").textContent=Math.round(18+Math.abs(Math.sin(elapsed*1.8))*76)+"%";$("ram").textContent=Math.round(30+Math.abs(Math.cos(elapsed*.7))*48)+"%";$("net").textContent=["IDLE","ACTIVE","ROUTING","BUSY"][Math.floor(elapsed/2)%4];
+const idx=Math.min(logs.length-1,Math.floor(elapsed/3.4));if(idx!==lastLog){addLog(logs[idx]);lastLog=idx}
+$("phase").textContent=elapsed<10?"STATUS: DIAGNOSTIC":elapsed<22?"STATUS: ANALYZING":"STATUS: ALERT GENERATION";
+if(elapsed>=30){running=false;$("start").disabled=false;$("phase").textContent="STATUS: SEQUENCE COMPLETE";$("overlay").classList.add("show");return}
+raf=requestAnimationFrame(tick)}
+$("start").addEventListener("click",()=>{if(running)return;reset();running=true;$("start").disabled=true;startAt=performance.now();lastLog=-1;addLog("[USER] Visual sequence started.");raf=requestAnimationFrame(tick)});
+$("reset").addEventListener("click",reset);$("close").addEventListener("click",()=>$("overlay").classList.remove("show"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("overlay").classList.remove("show")});
+</script>
+</body></html>
